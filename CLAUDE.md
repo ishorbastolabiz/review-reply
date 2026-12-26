@@ -9,20 +9,21 @@ Source of truth: [docs/PRD.md](docs/PRD.md). Read it before building any feature
 - React + Vite, react-router-dom
 - Supabase (database and login)
 - One Vercel function, `/api/reply`
-- Gemini through `@google/genai`, model `gemini-3.8-flash`, free tier
+- Gemini through `@google/genai`, model `gemini-3.5-flash-lite` (`MODEL` in `api/reply.js`), free tier
 - Deployed on Vercel
 
 ## Commands
-- `npm run dev`: start the dev server (screens only, it does not run `/api`)
+- `npm run dev`: start the site and `/api/reply` together (replies here are real and count)
 - `npm run build`: production build
 - `npm run lint`: check the code
+- `npm test`: test `/api/reply` with a fake Supabase and a fake Gemini (uses no replies)
 
 In development, the bar at the bottom of the page previews each state (writing, limits, AI busy and so on). `App.jsx` leaves it out of the production build; keep it that way.
 
 ## Build order
-1. Done: all screens with fake data. Everything fake is in `src/data/api.js`.
-2. Supabase tables, Row Level Security and login.
-3. `/api/reply` with Gemini and the daily limits.
+1. Done: all screens.
+2. Done: Supabase tables, Row Level Security and login.
+3. Done: `/api/reply` with Gemini and the daily limits.
 
 ## Folder structure
 - `src/pages/`: one file per screen, named `SomethingPage.jsx`
@@ -30,9 +31,13 @@ In development, the bar at the bottom of the page previews each state (writing, 
 - `src/data/api.js`: the only place in the browser code that reads or writes data or calls `/api/reply`
 - `src/data/supabase.js`: the Supabase client (only `api.js` imports it)
 - `src/data/errors.js`: turns errors into clear messages
+- `src/data/preview.js`: the preview states for the development bar
 - `src/utils/`: plain helpers with no UI (business types, tones, limits, hooks)
 - `api/reply.js`: the server function, and the only file that imports `@google/genai`
+- `dev/localApi.js`: runs `/api/reply` inside `npm run dev`, and is the only thing that marks it as running locally
+- `tests/`: tests for the server function
 - `supabase/setup.sql`: all database setup (tables, RLS, functions)
+- `vercel.json`: page refreshes on every route (except `/api/`) and the security headers. If the Supabase address changes, change it there too.
 - `docs/`: the PRD and other notes
 
 ## Naming
@@ -74,7 +79,8 @@ In development, the bar at the bottom of the page previews each state (writing, 
 
 ## Replies
 - One reply of about 40 to 100 words, in the language of the review, in the chosen tone.
-- Never invent facts, or promise refunds, discounts or free items.
+- Never invent facts, or promise refunds, discounts or free items. Never say what the business has done or will do about a problem.
+- Friendly sounds like a kind owner talking: warm, simple, short sentences, no stiff business phrases.
 - 1 or 2 stars (bad reviews): thank them, apologise, and invite them to contact the business. Never argue.
 - 3 stars: thank them and acknowledge any problem they mention. 4 or 5 stars: thank them.
 - Apologetic tone is allowed with any rating, but with 3 stars or more it only apologises for problems the review mentions.
@@ -94,7 +100,7 @@ In development, the bar at the bottom of the page previews each state (writing, 
 ## Privacy and access
 - Show this reminder by the review box: "Remove names, phone numbers and other private details". Google may use free-tier text to improve its products.
 - Anyone can open the site, but sign-up and replies are blocked in the EEA, UK and Switzerland, because Google's free tier doesn't allow them.
-- Get the country from Vercel's `x-vercel-ip-country` header, in `/api/reply`. The sign-up screen asks the same function whether the country is allowed, and blocks sign-up if not or if the check fails.
+- Get the country from Vercel's `x-vercel-ip-country` header, in `/api/reply`. The sign-up screen asks the same function (`POST /api/reply?check=country`) whether the country is allowed, and blocks sign-up if not or if the check fails.
 - Hiding the sign-up form is not enough, because sign-up goes straight to Supabase and accounts are shared. The check before every reply is the one that must never be skipped.
 - Unknown country: blocked on every Vercel deployment, previews included. Allowed only when running on my own computer. If it isn't certain that it's running locally, block.
 

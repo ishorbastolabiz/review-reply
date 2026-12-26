@@ -1,4 +1,5 @@
-import { getPreview, PREVIEWS, setPreview, startOver } from '../data/api'
+import { signOut } from '../data/api'
+import { getPreview, PREVIEWS, setPreview } from '../data/preview'
 
 // Development only: App.jsx leaves this out of the production build.
 export default function PreviewBar() {
@@ -7,8 +8,9 @@ export default function PreviewBar() {
     window.location.reload()
   }
 
-  function restart() {
-    startOver()
+  async function restart() {
+    setPreview('normal')
+    await signOut()
     window.location.assign('/login')
   }
 
@@ -25,7 +27,7 @@ export default function PreviewBar() {
         </select>
       </label>
       <button type="button" onClick={restart}>
-        Start over
+        Log out and reset
       </button>
     </aside>
   )

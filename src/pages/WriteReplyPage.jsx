@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import ReplyPanel from '../components/ReplyPanel'
 import ReviewForm from '../components/ReviewForm'
-import { createReply, getAvailability, getStartingState, getToday } from '../data/api'
+import { createReply, getAvailability, getToday } from '../data/api'
 import { errorCode } from '../data/errors'
+import { getStartingState } from '../data/preview'
 import { MAX_REVIEW_LENGTH } from '../utils/limits'
 
 export default function WriteReplyPage() {
