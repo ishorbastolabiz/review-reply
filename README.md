@@ -35,3 +35,6 @@ After changing `.env.local`, stop it with Ctrl + C and start it again.
 ## Vercel
 
 Add the same three variables under Settings > Environment Variables, then redeploy.
+
+The security policy in `vercel.json` names one Supabase address. If you use another project, change it
+there too, or the browser will block the site from reaching it.
