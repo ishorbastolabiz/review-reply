@@ -491,6 +491,112 @@ legend {
   font-size: 0.875rem;
 }
 
+/* Welcome page */
+
+.welcome {
+  gap: 3.5rem;
+}
+
+.welcome h2 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.welcome h3 {
+  font-size: 1.0625rem;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 720px;
+  padding-top: 2rem;
+}
+
+.hero h1 {
+  font-size: 2.75rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.hero-text {
+  max-width: 36rem;
+  font-size: 1.125rem;
+}
+
+.hero-actions,
+.example-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.welcome .example-label {
+  padding: 0.2rem 0.7rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 0.9375rem;
+}
+
+.example figure,
+.example blockquote {
+  margin: 0;
+}
+
+.example-reply {
+  border-color: var(--accent);
+}
+
+.example-stars {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.example-stars .star {
+  width: 1.5rem;
+  min-height: 1.5rem;
+  cursor: default;
+}
+
+.example-stars .star svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.three-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 2rem;
+}
+
+.three-columns h3 {
+  margin-bottom: 0.25rem;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.privacy-note {
+  max-width: 44rem;
+}
+
+.welcome-end {
+  align-items: flex-start;
+}
+
 /* Development preview bar */
 
 .preview-bar {
@@ -549,8 +655,21 @@ legend {
   }
 
   .columns,
-  .form-grid {
+  .form-grid,
+  .three-columns {
     grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    gap: 2.5rem;
+  }
+
+  .hero {
+    padding-top: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
   }
 
   .form-actions .button,

@@ -1,3 +1,5 @@
+import StarIcon from './StarIcon'
+
 const STARS = [1, 2, 3, 4, 5]
 
 export default function StarPicker({ value, onChange, error }) {
@@ -15,9 +17,7 @@ export default function StarPicker({ value, onChange, error }) {
               checked={value === star}
               onChange={() => onChange(star)}
             />
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z" />
-            </svg>
+            <StarIcon />
             <span className="visually-hidden">{star === 1 ? '1 star' : `${star} stars`}</span>
           </label>
         ))}

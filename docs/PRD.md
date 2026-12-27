@@ -3,6 +3,9 @@
 ## Who it's for
 Owners of small local businesses who want to answer customer reviews quickly and politely. All wording on the site is aimed at business owners.
 
+## Welcome page
+Logged-out visitors to the home page see what KindReply does, one example (fixed text that never calls the reply service), how it works, and how reviews are processed. No fake testimonials, customer numbers or prices. Logged-in users go straight to the app.
+
 ## What users can do
 - Sign up and log in. Logins are shared with the owner's other apps, so some people will already have an account.
 - Confirm once, inside KindReply, that they are 18 or older.

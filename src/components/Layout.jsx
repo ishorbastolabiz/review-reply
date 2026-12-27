@@ -11,7 +11,7 @@ export default function Layout() {
   async function handleSignOut() {
     setError('')
     try {
-      await signOut() // RequireLogin then shows the login screen
+      await signOut() // RequireLogin then shows the welcome page or the login screen
     } catch (problem) {
       setError(problem.message)
     }
