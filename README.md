@@ -3,6 +3,8 @@
 Owners of small local businesses paste a customer review and get one short, polite reply to edit
 and copy. What it does and why: [docs/PRD.md](docs/PRD.md).
 
+**Live:** https://review-reply-fawn.vercel.app
+
 ## Set up (once)
 
 1. `npm install`
